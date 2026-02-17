@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Citizen Reports</title>
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <h1 class="logo">Citizen Reports </h1>
+        </div>
+        <div class="nav-right">
+            <button class="nav-btn login-btn" onclick="goToLogin()">Login</button>
+            <button class="nav-btn report-btn" id="create-report">Report</button>
+        </div>
+    </nav>
+    <main class="home-container">
+        <section class="welcome-section">
+            <h2>Welcome to Citizen Reports</h2>
+            <p>Report and view incidents in your community</p>
+            <button class="btn-primary" id="create-report">
+                <span>➕</span> New Report
+            </button>
+        </section>
+
+        <div class="reports-section">
+
+        </div>
+
+        </div>
+    </main>
+
+
+    <footer class="main-footer">
+        <p>© 2026 Citizen Reports. Keeping communities safe together.</p>
+    </footer>
+
+    <script>
+
+
+        function goToLogin() {
+            window.location.href = 'pages/login.html';
+            return false;
+        }
+        function viewMap() {
+            alert('Map view will be implemented');
+        }
+
+        function viewHelp() {
+            alert('Help section will be implemented');
+        }
+    </script>
+    <!-- <script>
+        // Only load cordova.js in Cordova environment
+        if (window.cordova || window.location.protocol === 'file:') {
+            document.write('<script src="../cordova.js"><\/script>');
+        }
+    </script> -->
+    <script src="../cordova.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="./js/index.js"></script>
+</body>
+
+</html>

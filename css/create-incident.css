@@ -1,0 +1,450 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    font-size: 16px;
+    height: 100%;
+}
+
+body {
+
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    line-height: 1.5;
+    color: #333;
+
+}
+
+/* .cordova-camera-select {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    position: absolute !important;
+    left: -9999px !important;
+} */
+
+.form-container {
+    width: 80%;
+    max-width: 420px;
+    padding: 1rem;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.form-container header {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.form-container header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.3px;
+}
+
+.form-container header p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+
+#report-form {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+#report-form>div {
+    margin-bottom: 1.25rem;
+}
+
+#report-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 0.875rem;
+    letter-spacing: 0.3px;
+}
+
+#report-form label::after {
+    content: '*';
+    color: #e53e3e;
+    margin-left: 3px;
+}
+
+#report-form select,
+#report-form input[type="text"] {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #f8fafc;
+    color: #2d3748;
+    transition: all 0.25s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#report-form select {
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 16px;
+    padding-right: 2.5rem;
+}
+
+#report-form select:focus,
+#report-form input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+#report-form select::placeholder,
+#report-form input[type="text"]::placeholder {
+    color: #a0aec0;
+    font-weight: 400;
+}
+
+
+#use-my-location {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#use-my-location:hover {
+    background: rgba(102, 126, 234, 0.15);
+    border-color: rgba(102, 126, 234, 0.5);
+}
+
+/* 7. PHOTO SECTION */
+#report-form>div:nth-child(5) label::after {
+    content: '';
+    /* Remove asterisk for photo */
+}
+
+.photo-buttons {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+#take-photo,
+#upload-photo {
+    flex: 1;
+    padding: 0.875rem;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: center;
+}
+
+#take-photo:hover,
+#upload-photo:hover {
+    border-color: #667eea;
+    color: #667eea;
+    background: white;
+}
+
+#photo-preview {
+    min-height: 100px;
+    background: #f8fafc;
+    border: 2px dashed #e2e8f0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    margin-top: 0.5rem;
+}
+
+#photo-preview p {
+    color: #a0aec0;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* 8. SUBMIT BUTTON */
+#report-form button[type="submit"] {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+    letter-spacing: 0.3px;
+}
+
+#report-form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+#report-form button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* 9. FOOTER NOTE */
+.form-container>div:last-child {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: white;
+    font-size: 0.875rem;
+    opacity: 0.8;
+    padding: 0 1rem;
+}
+
+
+
+/* Small phones (≤ 360px) */
+@media (max-width: 360px) {
+    body {
+        padding: 0.75rem;
+    }
+
+    .form-container {
+        padding: 0.5rem;
+    }
+
+    .form-container header h1 {
+        font-size: 1.5rem;
+    }
+
+    .form-container header p {
+        font-size: 0.85rem;
+    }
+
+    #report-form {
+        padding: 1.25rem;
+        border-radius: 16px;
+    }
+
+    #report-form select,
+    #report-form input[type="text"] {
+        padding: 0.75rem;
+        font-size: 0.9375rem;
+    }
+
+    .photo-buttons {
+        flex-direction: column;
+    }
+}
+
+/* Medium phones (361px - 480px) */
+@media (min-width: 361px) and (max-width: 480px) {
+    .form-container header h1 {
+        font-size: 1.625rem;
+    }
+
+    #report-form {
+        padding: 1.75rem;
+    }
+}
+
+/* Tablets (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .form-container {
+        max-width: 400px;
+    }
+
+    .form-container header h1 {
+        font-size: 1.875rem;
+    }
+
+    .form-container header p {
+        font-size: 1rem;
+    }
+}
+
+/* Landscape orientation */
+@media (max-height: 600px) and (orientation: landscape) {
+    body {
+        align-items: flex-start;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .form-container {
+        margin-top: 1rem;
+    }
+
+    .form-container header {
+        margin-bottom: 1.5rem;
+    }
+
+    #report-form>div {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Desktop (≥ 1025px) */
+@media (min-width: 1025px) {
+    .form-container {
+        max-width: 440px;
+    }
+
+    #report-form {
+        padding: 2rem;
+        transition: transform 0.3s ease;
+    }
+
+    #report-form:hover {
+        transform: translateY(-5px);
+    }
+}
+
+
+
+@media (prefers-color-scheme: dark) {
+    #report-form {
+        background: rgba(26, 32, 44, 0.95);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    #report-form label {
+        color: #e2e8f0;
+    }
+
+    #report-form select,
+    #report-form input[type="text"] {
+        background: #2d3748;
+        border-color: #4a5568;
+        color: #e2e8f0;
+    }
+
+
+
+    #report-form select:focus,
+    #report-form input[type="text"]:focus {
+        background: #2d3748;
+        border-color: #667eea;
+    }
+
+    #report-form select::placeholder,
+    #report-form input[type="text"]::placeholder {
+        color: #94a3b8;
+    }
+
+    #use-my-location {
+        background: rgba(102, 126, 234, 0.2);
+        color: #a3bffa;
+        border-color: rgba(102, 126, 234, 0.4);
+    }
+
+    #take-photo,
+    #upload-photo {
+        background: #2d3748;
+        border-color: #4a5568;
+        color: #cbd5e0;
+    }
+
+    #take-photo:hover,
+    #upload-photo:hover {
+        border-color: #667eea;
+        color: #a3bffa;
+        background: #2d3748;
+    }
+
+    #photo-preview {
+        background: #2d3748;
+        border-color: #4a5568;
+    }
+
+    #photo-preview p {
+        color: #94a3b8;
+    }
+}
+
+
+@media (hover: none) and (pointer: coarse) {
+
+    #report-form button[type="submit"]:hover,
+    #use-my-location:hover,
+    #take-photo:hover,
+    #upload-photo:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    #report-form button[type="submit"]:active,
+    #use-my-location:active,
+    #take-photo:active,
+    #upload-photo:active {
+        transform: scale(0.98);
+    }
+
+    #report-form select,
+    #report-form input[type="text"] {
+        min-height: 48px;
+        font-size: 16px;
+        /* Prevents iOS zoom */
+    }
+
+    #report-form button,
+    #use-my-location,
+    #take-photo,
+    #upload-photo {
+        min-height: 48px;
+    }
+}
+
+
+#report-form select:focus-visible,
+#report-form input[type="text"]:focus-visible,
+#report-form button[type="submit"]:focus-visible,
+#use-my-location:focus-visible,
+#take-photo:focus-visible,
+#upload-photo:focus-visible {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+}

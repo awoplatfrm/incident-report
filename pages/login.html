@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Login Citizen Reports</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <h1 class="logo">Citizen Reports </h1>
+        </div>
+        <div class="nav-right">
+            <button class="nav-btn login-btn" onclick="goToHome()">Home</button>
+            <!-- <button class="nav-btn report-btn" onclick="goToReport()">Report</button> -->
+        </div>
+    </nav>
+    <div class=" form-container">
+        <div class="logo">
+
+            <p>Login to start reporting</p>
+        </div>
+        <div class="card">
+            <!-- <div id="error-message" class="error-message"></div>
+            <div id="success-message" class="success-message"></div> -->
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="password" required minlength="6">
+                </div>
+
+
+                <button type="submit" id="submit-btn">
+                    Login
+                </button>
+            </form>
+
+            <div class=" form-footer mt-2">
+                <p>Dont have account? <a href="#" id="create-account-btn">create account here</a></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Only load cordova.js in Cordova environment
+        if (window.cordova || window.location.protocol === 'file:') {
+            document.write('<script src="cordova.js"><\/script>');
+        }
+    </script>
+    <script>function goToHome() { window.location.href = '../index.html'; return false };</script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="../js/login-auth.js"></script>
+</body>
+
+</html>

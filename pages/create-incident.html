@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Report Incident</title>
+    <link rel="stylesheet" href="../css/create-incident.css">
+</head>
+
+<body>
+    <div class="form-container">
+        <header>
+            <h1>Incident Report</h1>
+            <p>Report an incident in your area</p>
+        </header>
+
+        <form id="report-form">
+            <div>
+                <label for="category">Incident Type*</label>
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option value="theft">Theft</option>
+                    <option value="robbery">Robbery</option>
+                    <option value="fighting">Fighting</option>
+                    <option value="accident">Accident</option>
+                    <option value="fire">Fire</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div>
+                <label for="title">Title*</label>
+                <input type="text" id="title" placeholder="What happened?" maxlength="50" required>
+            </div>
+            <div>
+                <label for="description">Description*</label>
+                <input type="text" id="description" placeholder="Describe the incident" maxlength="100" required>
+            </div>
+            <div>
+                <label for="location">Location*</label>
+                <input type="text" id="location" placeholder="Where?" required>
+                <button type="button" id="use-my-location" onclick="getCurrentLocation()">Use My Location</button>
+            </div>
+            <div>
+                <label>Photo</label>
+                <div class="photo-buttons">
+                    <button type="button" id="take-photo">Take Photo</button>
+                    <button type="button" id="upload-photo">Upload</button>
+                </div>
+                <div id="photo-preview"> </div>
+            </div>
+
+            <div>
+                <label for="post-as">Post as*</label>
+                <select id="post-as" required>
+                    <option value="">user/anonymous</option>
+                    <option value="anonymous">anonymous</option>
+                    <option value="user">user</option>
+                </select>
+            </div>
+
+            <button type="submit">Submit Report</button>
+        </form>
+
+        <div>
+            <p>By submitting, you agree this is a genuine report</p>
+        </div>
+    </div>
+    <script>
+        // Only load cordova.js in Cordova environment
+        if (window.cordova || window.location.protocol === 'file:') {
+            document.write('<script src="cordova.js"><\/script>');
+        }
+    </script>
+    <script src="../cordova.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <script src="../js/create-incident.js"></script>
+</body>
+
+</html>

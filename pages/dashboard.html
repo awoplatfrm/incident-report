@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>My Profile Citizen Reports</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+            <div class="logo">
+                <button class="home-button" onclick="gotToHome()">Home</button>
+                <h1>Citizen Reports</h1>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <div class="user-info">
+                <span class="user-icon">👤</span>
+                <span class="user-name">John Doe</span> <!-- Hardcoded for now -->
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="user-profile-card">
+                <div class="user-avatar">SA</div>
+                <h3 class="user-display-name">John Doe</h3>
+                <p class="user-email">john.doe@example.com</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active">
+                        <a href="#dashboard">
+                            <span class="icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#my-reports">
+                            <span class="icon">📝</span>
+                            <span class="">My Reports</span>
+                            <span class="badge"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#new-report" id="new-report-btn">
+                            <span class="icon">➕</span>
+                            <span>New Report</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#settings">
+                            <span class="icon">⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li class="logout-item">
+                        <a href="#logout" id="logout-btn">
+                            <span class="icon">🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+
+        <main class="main-content">
+            <header class="page-header">
+                <h2>My Dashboard</h2>
+                <p>Welcome back! Here's your reporting activity</p>
+            </header>
+
+
+            <section class="reports-section">
+                <div class="section-header">
+                    <h3>My Recent Reports</h3>
+                    <button class="btn-primary" onclick="goToReport()">
+                        <span>➕</span> New Report
+                    </button>
+                </div>
+                <div class="empty-state" id="empty-state">
+
+                </div>
+
+                <div class="reports-grid" id="reports-grid">
+
+                </div>
+            </section>
+
+
+            <!-- <div class="quick-actions-grid">
+                <button class="action-btn" onclick="goToReport()">
+                    <span class="action-icon">📝</span>
+                    <span class="action-text">Quick Report</span>
+                    <span class="action-desc">Report a new incident in 30 seconds</span>
+                </button>
+
+                <button class="action-btn" onclick="viewMap()">
+                    <span class="action-icon">🗺️</span>
+                    <span class="action-text">View Map</span>
+                    <span class="action-desc">See incidents in your area</span>
+                </button>
+
+                <button class="action-btn" onclick="viewCommunity()">
+                    <span class="action-icon">👥</span>
+                    <span class="action-text">Community</span>
+                    <span class="action-desc">Connect with other reporters</span>
+                </button>
+
+                <button class="action-btn" onclick="viewHelp()">
+                    <span class="action-icon">📚</span>
+                    <span class="action-text">Guide</span>
+                    <span class="action-desc">Learn how to report effectively</span>
+                </button>
+            </div> -->
+
+            <section class="activity-section">
+                <h3>Recent Activity</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <span class="activity-icon">👤</span>
+                        <div class="activity-details">
+                            <p><strong>You</strong> created account</p>
+                            <small>2 days ago</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <p>© 2024 Citizen Reports. Making communities safer together.</p>
+        <div class="footer-links">
+            <a href="#privacy">Privacy</a>
+            <a href="#terms">Terms</a>
+            <a href="#help">Help Center</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+
+        // Navigation functions
+        function gotToHome() {
+            window.location.href = '../index.html';
+        }
+        function goToReport() {
+            window.location.href = 'report.html';
+        }
+
+        function viewMap() {
+            alert('Map view will open');
+        }
+
+        function viewCommunity() {
+            alert('Community page will open');
+        }
+
+        function viewHelp() {
+            alert('Help guide will open');
+        }
+    </script>
+    <script>
+        // Only load cordova.js in Cordova environment
+        if (window.cordova || window.location.protocol === 'file:') {
+            document.write('<script src="../cordova.js"><\/script>');
+        }
+    </script>
+    <script src="../cordova.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>
