@@ -69,7 +69,7 @@ function initFirebase() {
 async function displayUserIncidentreports() {
     const reportSection = document.querySelector(".reports-section");
     reportSection.innerHTML = `<div class="loading-spinner"></div>
-        <p>Loading your reports...</p>`;
+        <p style="font-size:18px;">Loading reports...</p>`;
 
     const incidents = await getUserIncidentreports();
 

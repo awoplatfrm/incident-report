@@ -96,58 +96,57 @@ function initFirebase() {
 
 
 
+
 async function handleIncidentSubmit(e) {
     e.preventDefault();
     console.log('submitting incident report...');
+
     const title = document.getElementById('title').value.trim();
     const description = document.getElementById('description').value.trim();
     const category = document.getElementById('category').value;
     const location = document.getElementById('location').value.trim();
-    // const latitude = document.getElementById('latitude').value;
-    // const longitude = document.getElementById('longitude').value;
     const postAs = document.getElementById('post-as').value;
 
     // Validation
     if (!title || !description || !category || !location || !postAs) {
-        console.log("Please fill all required fields")
+        alert("Please fill all required fields"); // Use alert instead of console.log
         return;
     }
 
     if (title.length > 100) {
-        console.log("'Title must be 100 characters or less', 'error'")
+        alert("Title must be 100 characters or less");
         return;
     }
 
     if (description.length > 1000) {
-        console.log("Description must be 1000 characters or less")
+        alert("Description must be 1000 characters or less");
         return;
     }
 
+    // Handle photos - FIX: Initialize photoData properly
+    let photoData = null; // Initialize as null, not undefined
 
-    let photoData;
-    if (selectedPhotos.length > 0) {
+    if (selectedPhotos && selectedPhotos.length > 0) {
         const firstPhoto = selectedPhotos[0];
 
         if (firstPhoto.source === 'mobile') {
-            // MOBILE: Store file paths (TINY - FREE!)
+            // MOBILE: Store file paths
             photoData = {
                 type: 'mobile_paths',
                 paths: selectedPhotos.map(p => p.data),
                 count: selectedPhotos.length
             };
         } else {
-            // BROWSER: Store base64 (under 500KB each)
+            // BROWSER: Store base64
             photoData = {
                 type: 'browser_base64',
                 images: selectedPhotos.map(p => p.data),
                 count: selectedPhotos.length,
-                sizes: selectedPhotos.map(p => p.size)
+                //only include file size if available or calculate on fly
+                sizes: selectedPhotos.map(p => p.size || ((p.data.length / 1024).toFixed(1) + 'KB'))
             };
         }
     }
-
-    // Get photos (if any)
-    // const photos = getSelectedPhotos();
 
     // Show loading
     const submitBtn = document.querySelector('#report-form button[type="submit"]');
@@ -155,38 +154,60 @@ async function handleIncidentSubmit(e) {
     submitBtn.innerHTML = 'Submitting...';
     submitBtn.disabled = true;
 
-
     try {
+        // Get current user safely
+        const userId = currentUser?.uid || 'anonymous';
+        const userName = postAs === 'anonymous' ? 'anonymous' : (currentUser?.name || 'Anonymous');
+
         const incidentData = {
             title: title,
             description: description,
             category: category,
-            photos: photoData,
             location: location,
-            userId: currentUser.uid || 'anonymous',
-            userName: postAs === 'anonymous' ? 'anonymous' : currentUser.name,
+            userId: userId,
+            userName: userName,
             visibility: postAs,
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
             updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
         };
 
-        // console.log('Incident data:', incidentData);
+        // Only add photos field if there are photos
+        if (photoData) {
+            incidentData.photos = photoData;
+        }
+
+        console.log('Saving incident:', incidentData);
 
         // Save to Firestore
         const docRef = await db.collection('incidents').add(incidentData);
-        console.log('incident saved', docRef.id);
-        // document.getElementById('incident-form').reset();
-        // clearPhotoPreview();
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
+        console.log('✅ Incident saved with ID:', docRef.id);
 
+        // Clear form
+        document.getElementById('report-form').reset();
+
+        // Clear photos
+        selectedPhotos = [];
+        updatePhotoDisplay();
+
+        // Show success message
+        alert('Incident reported successfully!');
+
+        // Redirect
         setTimeout(() => {
             window.location.href = "../pages/dashboard.html";
         }, 2000);
 
     } catch (error) {
-        console.error('error saving incident:', error);
-        showMessage('failed to save incident: ' + error.message, 'error');
+        console.error('❌ Error saving incident:', error);
+
+        // Show user-friendly error
+        if (error.code === 'permission-denied') {
+            alert('You do not have permission to save incidents. Please log in again.');
+        } else if (error.code === 'unavailable') {
+            alert('Network error. Please check your connection.');
+        } else {
+            alert('Failed to save incident: ' + error.message);
+        }
 
         // Reset button
         submitBtn.innerHTML = originalText;
@@ -232,23 +253,23 @@ function openCamera() {
 
 // FUNCTION TO OPEN GALLERY
 function openGallery() {
-
     console.log("Opening gallery... Platform:", cordova.platformId);
+
     // Setup file input if not exists
     setupFileInput();
 
     // BROWSER: Use file input
     if (!window.cordova || cordova.platformId === 'browser') {
-        console.log("Browser detected  using file input");
+        console.log("🌐 Browser detected - using file input");
         document.getElementById('photo-upload').click();
         return;
     }
-    console.log("Mobile detected - using Cordova camera");
+
+    console.log("📱 Mobile detected - using Cordova gallery");
     openMobileGallery();
 }
 
-
-//setup inputfile for browser
+// Setup input file for browser
 function setupFileInput() {
     // Check if already exists
     if (document.getElementById('photo-upload')) return;
@@ -263,13 +284,12 @@ function setupFileInput() {
         const file = e.target.files[0];
         if (!file) return;
 
-        // Show file info
-        console.log(`File: ${file.name}`);
-        console.log(`Size: ${(file.size / 1024).toFixed(2)}KB`);
+        console.log(`📁 File: ${file.name}`);
+        console.log(`📊 Size: ${(file.size / 1024).toFixed(2)}KB`);
 
         // Enforce size limit
         if (file.size > 500 * 1024) {
-            alert(` Image too large (${(file.size / 1024).toFixed(0)}KB). Please use image under 500KB`);
+            alert(`Image too large (${(file.size / 1024).toFixed(0)}KB). Please use image under 500KB`);
             return;
         }
 
@@ -277,9 +297,9 @@ function setupFileInput() {
         const reader = new FileReader();
         reader.onload = function (ev) {
             const base64 = ev.target.result;
-            console.log(`Base64 size: ${(base64.length / 1024).toFixed(2)}KB`);
+            console.log(`✅ Base64 size: ${(base64.length / 1024).toFixed(2)}KB`);
 
-            // Add to photos
+            // Add to photos (browser mode)
             addPhoto(base64, 'browser');
 
             // Clear input so same file can be selected again
@@ -291,19 +311,18 @@ function setupFileInput() {
     document.body.appendChild(input);
 }
 
-
-
 function openMobileGallery() {
     if (typeof Camera === 'undefined') {
         alert("Camera plugin not available");
         return;
     }
+
+    // ✅ FIXED: Use cordova.platformId
     let cameraSource;
-    if (Camera.platformId === "android") {
+    if (cordova.platformId === "android") {
         cameraSource = Camera.PictureSourceType.SAVEDPHOTOALBUM;
     } else {
         cameraSource = Camera.PictureSourceType.PHOTOLIBRARY;
-
     }
 
     const options = {
@@ -312,56 +331,93 @@ function openMobileGallery() {
         sourceType: cameraSource,
         encodingType: Camera.EncodingType.JPEG,
         mediaType: Camera.MediaType.PICTURE,
-        correctOrientation: true
+        correctOrientation: true,
+        targetWidth: 1024,  // Optional: resize to save memory
+        targetHeight: 1024
     };
 
     navigator.camera.getPicture(
         function (photoData) {
-            console.log("Mobile photo selected:", photoData);
+            console.log("📱 Mobile photo selected:", photoData);
+            console.log("Type:", photoData.startsWith('file://') ? 'FILE_URI' :
+                photoData.startsWith('content://') ? 'CONTENT_URI' : 'OTHER');
 
-            // On mobile, we store the FILE PATH (tiny!)
+            // On mobile, we store the FILE PATH
             addPhoto(photoData, 'mobile');
         },
         function (error) {
             console.log("Mobile gallery error:", error);
+            if (error !== "Selection cancelled." && error !== "Camera cancelled.") {
+                alert("Gallery error: " + error);
+            }
         },
         options
     );
 }
 
-// FUNCTION TO ADD PHOTO (USED BY BOTH)
-let photo;
+// Updated addPhoto function to handle mobile file URIs properly
 function addPhoto(photoData, source) {
+    console.log(`Adding photo - Source: ${source}, Data type: ${typeof photoData}`);
 
-    if (source === 'mobile') {
-        // Mobile: Store file path (tiny - under 100 bytes!)
-        photo = {
-            id: Date.now(),
-            data: photoData,
-            source: 'mobile',
-            type: 'file_path',
-            name: `photo_${Date.now()}.jpg`,
-            size: '~0.1KB'
-        };
-        console.log("Mobile: Storing file path");
-    } else {
-        // Browser: Store base64 (should be under 500KB)
-        photo = {
-            id: Date.now(),
-            data: photoData,
-            source: 'browser',
-            type: 'base64',
-            name: `photo_${Date.now()}.jpg`,
-            size: (photoData.length / 1024).toFixed(1) + 'KB'
-        };
-        console.log(`Browser: Storing base64 (${photo.size})`);
-    }
+    // Detect if this is a mobile file URI
+    const isFileUri = typeof photoData === 'string' &&
+        (photoData.startsWith('file://') ||
+            photoData.startsWith('content://') ||
+            photoData.startsWith('/storage/'));
+
+    const photo = {
+        id: Date.now(),
+        data: photoData,
+        source: source,
+        type: isFileUri ? 'file_path' : 'base64',
+        name: `${source}_${Date.now()}.jpg`,
+        displayData: null,  // Will hold converted data for display
+        isConverting: false
+    };
 
     selectedPhotos.push(photo);
-    updatePhotoDisplay();
+
+    // If it's a file URI on mobile, convert it for display
+    if (isFileUri && window.resolveLocalFileSystemURL) {
+        convertMobilePhotoForDisplay(photo);
+    } else {
+        updatePhotoDisplay();
+    }
 }
 
-// FUNCTION TO SHOW PHOTOS
+// Convert mobile file URI to displayable format
+function convertMobilePhotoForDisplay(photo) {
+    photo.isConverting = true;
+    updatePhotoDisplay(); // Show loading state
+
+    window.resolveLocalFileSystemURL(photo.data, function (fileEntry) {
+        fileEntry.file(function (file) {
+            const reader = new FileReader();
+            reader.onloadend = function () {
+                photo.displayData = this.result;
+                photo.isConverting = false;
+                updatePhotoDisplay(); // Update with actual image
+            };
+            reader.onerror = function () {
+                console.error("Error reading file");
+                photo.isConverting = false;
+                photo.displayData = null;
+                updatePhotoDisplay();
+            };
+            reader.readAsDataURL(file);
+        }, function (error) {
+            console.error("Error getting file:", error);
+            photo.isConverting = false;
+            updatePhotoDisplay();
+        });
+    }, function (error) {
+        console.error("Error resolving file system URL:", error);
+        photo.isConverting = false;
+        updatePhotoDisplay();
+    });
+}
+
+// Updated display function
 function updatePhotoDisplay() {
     const preview = document.getElementById('photo-preview');
 
@@ -370,15 +426,42 @@ function updatePhotoDisplay() {
         return;
     }
 
-    let html = '<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">';
+    let html = '<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width:100%; height:100%;">';
 
     selectedPhotos.forEach((photo, index) => {
+        // Determine what to display
+        let displaySrc;
+        let loadingClass = '';
+
+        if (photo.displayData) {
+            // Already converted
+            displaySrc = photo.displayData;
+        } else if (photo.isConverting) {
+            // Currently converting - show loading
+            displaySrc = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f0f0f0"/><text x="50" y="50" font-family="Arial" font-size="12" fill="%23999" text-anchor="middle">Loading...</text></svg>';
+            loadingClass = 'loading';
+        } else if (photo.type === 'base64') {
+            // Browser base64 - use directly
+            displaySrc = photo.data;
+        } else {
+            // File URI not yet converted - show placeholder and trigger conversion
+            displaySrc = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f0f0f0"/><text x="50" y="50" font-family="Arial" font-size="12" fill="%23999" text-anchor="middle">Processing...</text></svg>';
+
+            // Trigger conversion if not already started
+            if (!photo.isConverting && window.resolveLocalFileSystemURL) {
+                photo.isConverting = true;
+                convertMobilePhotoForDisplay(photo);
+            }
+        }
+
         html += `
-            <div style="position: relative;">
-                <img src="${photo.data}" 
-                     style="width: 100%; height: 100px; object-fit: cover; border-radius: 5px; border: 2px solid #ddd;">
+            <div style="position: relative; width:100%; min-width:0; min-height:0;" data-photo-id="${photo.id}">
+                <img src="${displaySrc}" 
+                     class="incident-photo ${loadingClass}"
+                     style="width: 100%; height: 100px; object-fit: cover; border-radius: 5px; border: 2px solid #ddd;"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23ffebee%22/><text x=%2250%22 y=%2250%22 font-family=%22Arial%22 font-size=%2212%22 fill=%22%23c62828%22 text-anchor=%22middle%22>Error</text></svg>'">
                 <button onclick="removePhoto(${index})" 
-                        style="position: absolute; top: 5px; right: 5px; background: red; color: white; border: none; border-radius: 50%; width: 25px; height: 25px;">×</button>
+                        style="position: absolute; top: 5px; right: 5px; background: red; color: white; border: none; border-radius: 50%; width: 25px; height: 25px; cursor: pointer;">×</button>
                 <p style="font-size: 12px; text-align: center; margin: 5px 0;">${photo.name}</p>
             </div>
         `;

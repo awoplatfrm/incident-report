@@ -792,7 +792,7 @@ body {
 @media (prefers-color-scheme: dark) {
     body {
         background: #0f172a;
-        color: #e2e8f0;
+        /* color: #e2e8f0; */
     }
 
     .top-nav,

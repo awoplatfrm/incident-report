@@ -60,7 +60,21 @@
             document.write('<script src="../cordova.js"><\/script>');
         }
     </script> -->
-    <script src="../cordova.js"></script>
+    <script>
+        // Only load cordova.js if we're in a Cordova app
+        if (window.location.protocol === 'file:' || window.location.hostname === 'localhost') {
+            const script = document.createElement('script');
+            script.src = 'cordova.js';
+            document.head.appendChild(script);
+        } else {
+            console.log('Running on web server - Cordova plugins disabled');
+            // Mock Cordova for web testing
+            window.cordova = {
+                platformId: 'browser',
+                version: '9.0.0'
+            };
+        }
+    </script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
